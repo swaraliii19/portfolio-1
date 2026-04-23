@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swarali Muley — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5F0E8;
+      --cream-dark: #EDE6D6;
+      --teal: #1A3C40;
+      --teal-mid: #2D6A4F;
+      --gold: #B8860B;
+      --gold-light: #D4A827;
+      --text: #1C1C1C;
+      --muted: #6B6B6B;
+      --white: #FEFCF8;
+      --border: rgba(26,60,64,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600; letter-spacing: 0.04em;
+      color: var(--teal); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--teal); text-decoration: none;
+      opacity: 0.75; transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      padding: 0 4rem; gap: 4rem;
+      background: var(--cream);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -20%; right: -10%;
+      width: 60vw; height: 60vw; border-radius: 50%;
+      background: radial-gradient(circle, rgba(45,106,79,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text { padding-top: 5rem; }
+    .hero-eyebrow {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--teal-mid); margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 2.5rem; height: 1px;
+      background: var(--teal-mid);
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      font-weight: 300; line-height: 1.05; color: var(--teal);
+      margin-bottom: 1rem;
+    }
+    .hero-name em { font-style: italic; font-weight: 300; }
+    .hero-title {
+      font-size: 1.05rem; font-weight: 400; color: var(--muted);
+      margin-bottom: 2rem; line-height: 1.6;
+    }
+    .hero-desc {
+      font-size: 0.95rem; color: var(--muted); line-height: 1.8;
+      max-width: 38ch; margin-bottom: 1.6rem;
+    }
+    /* Quick-info mini grid */
+    .hero-info-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.6rem; margin-bottom: 2.2rem;
+    }
+    .hero-info-cell {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 2px; padding: 0.65rem 0.9rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .hero-info-cell .hi-icon { font-size: 0.95rem; }
+    .hero-info-cell span { font-size: 0.78rem; color: var(--teal); font-weight: 500; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      padding: 0.85rem 2rem;
+      background: var(--teal); color: var(--cream);
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none;
+      border-radius: 2px; transition: background 0.2s, transform 0.2s;
+    }
+    .hero-cta:hover { background: var(--teal-mid); transform: translateY(-1px); }
+    .hero-right {
+      display: flex; justify-content: center; align-items: center;
+      padding-top: 5rem;
+    }
+    .hero-card {
+      width: 340px; background: var(--teal);
+      border-radius: 4px; padding: 3rem 2.5rem;
+      color: var(--cream); position: relative; overflow: hidden;
+    }
+    .hero-card::before {
+      content: 'SM';
+      position: absolute; bottom: -1rem; right: -1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10rem; font-weight: 600; opacity: 0.06;
+      line-height: 1; color: var(--cream);
+    }
+    .hero-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 400; margin-bottom: 0.4rem;
+    }
+    .hero-card p { font-size: 0.82rem; opacity: 0.7; margin-bottom: 2rem; }
+    .info-row { display: flex; flex-direction: column; gap: 1rem; }
+    .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .info-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold-light); margin-top: 0.35rem; flex-shrink: 0;
+    }
+    .info-item span { font-size: 0.84rem; line-height: 1.5; opacity: 0.85; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--teal-mid); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300;
+      color: var(--teal); margin-bottom: 3rem; line-height: 1.15;
+    }
+    .divider {
+      width: 3rem; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom: 1rem;
+    }
+    .table-section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600; color: var(--teal);
+      margin-bottom: 0.8rem;
+    }
+
+    /* ── TABLES ── */
+    .table-wrap { overflow-x: auto; margin-bottom: 2.5rem; }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.82rem; background: var(--white);
+    }
+    thead th {
+      background: var(--teal); color: var(--cream);
+      padding: 0.7rem 1rem; text-align: left;
+      font-weight: 500; letter-spacing: 0.07em;
+      font-size: 0.73rem; text-transform: uppercase;
+    }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:nth-child(even) { background: var(--cream); }
+    tbody td {
+      padding: 0.72rem 1rem; color: var(--muted);
+      vertical-align: middle; line-height: 1.5;
+    }
+    tbody td:first-child { color: var(--teal); font-weight: 500; }
+    .badge-cell {
+      display: inline-block; padding: 0.18rem 0.6rem;
+      border-radius: 20px; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .bc-green { background: rgba(45,106,79,0.12); color: var(--teal-mid); }
+    .bc-gold  { background: rgba(184,134,11,0.12); color: var(--gold); }
+    .bc-purple{ background: rgba(106,13,173,0.12); color: #6A0DAD; }
+    .bc-brown { background: rgba(139,90,43,0.12); color: #8B5A2B; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
+    .about-stats { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 2.5rem; }
+    .stat-item { border-left: 2px solid var(--gold); padding-left: 1.2rem; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 300; color: var(--teal); line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; }
+    .about-text p {
+      font-size: 1rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.2rem;
+    }
+
+    /* ── SKILLS ── */
+    .skills { background: var(--cream-dark); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; margin-bottom: 3rem;
+    }
+    .skill-card {
+      background: var(--white); border-radius: 2px;
+      padding: 2rem 1.8rem; border-top: 3px solid var(--teal);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,60,64,0.1); }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 0.9rem; }
+    .skill-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600; color: var(--teal); margin-bottom: 0.4rem;
+    }
+    .skill-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag {
+      font-size: 0.7rem; padding: 0.25rem 0.6rem;
+      background: var(--cream); color: var(--teal);
+      border-radius: 20px; font-weight: 500; letter-spacing: 0.04em;
+    }
+
+    /* Proficiency bar */
+    .pbar-bg {
+      background: var(--cream-dark); border-radius: 20px;
+      height: 7px; overflow: hidden; min-width: 100px;
+    }
+    .pbar-fill {
+      height: 100%; border-radius: 20px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-mid));
+    }
+
+    /* ── CERTIFICATES ── */
+    .certificates { background: var(--white); }
+    .cert-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .cert-card {
+      border: 1px solid var(--border); border-radius: 2px; padding: 1.8rem;
+      position: relative; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s; background: var(--cream);
+    }
+    .cert-card:hover { border-color: var(--teal-mid); transform: translateY(-2px); }
+    .cert-badge {
+      display: inline-block; font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.2rem 0.7rem; border-radius: 20px; margin-bottom: 1rem;
+    }
+    .badge-ai   { background: rgba(45,106,79,0.12); color: var(--teal-mid); }
+    .badge-tech { background: rgba(184,134,11,0.12); color: var(--gold); }
+    .badge-art  { background: rgba(139,90,43,0.12); color: #8B5A2B; }
+    .badge-music{ background: rgba(106,13,173,0.12); color: #6A0DAD; }
+    .cert-org { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+    .cert-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--teal);
+      line-height: 1.3; margin-bottom: 0.5rem;
+    }
+    .cert-detail { font-size: 0.8rem; color: var(--muted); }
+    .cert-corner {
+      position: absolute; top: 1rem; right: 1.2rem;
+      font-size: 1.1rem; opacity: 0.25;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: var(--teal); color: var(--cream);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .contact::before {
+      content: '';
+      position: absolute; top: -50%; left: -20%;
+      width: 60vw; height: 60vw; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,39,0.12) 0%, transparent 70%);
+    }
+    .contact .section-label { color: var(--gold-light); }
+    .contact .section-title { color: var(--cream); margin-bottom: 1rem; }
+    .contact-sub { font-size: 1rem; opacity: 0.7; margin-bottom: 2rem; }
+    /* Contact table */
+    .contact-table-wrap {
+      display: flex; justify-content: center; margin-bottom: 2.5rem;
+    }
+    .contact-table-wrap table {
+      min-width: 400px; max-width: 600px; width: 100%;
+    }
+    .contact-table-wrap thead th {
+      background: rgba(245,240,232,0.15); color: var(--cream);
+      border-bottom: 1px solid rgba(245,240,232,0.2);
+    }
+    .contact-table-wrap tbody tr { border-bottom: 1px solid rgba(245,240,232,0.1); }
+    .contact-table-wrap tbody tr:nth-child(even) { background: rgba(245,240,232,0.05); }
+    .contact-table-wrap tbody td { color: rgba(245,240,232,0.82); }
+    .contact-table-wrap tbody td:first-child { color: var(--gold-light); }
+    .contact-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 2rem; border: 1px solid rgba(245,240,232,0.3);
+      color: var(--cream); text-decoration: none; border-radius: 2px;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .contact-link:hover { background: rgba(245,240,232,0.1); border-color: var(--cream); }
+    .contact-link.primary { background: var(--gold); border-color: var(--gold); color: var(--teal); }
+    .contact-link.primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0F2426; color: var(--cream);
+      text-align: center; padding: 2rem 4rem;
+      font-size: 0.78rem; opacity: 0.6; letter-spacing: 0.06em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow   { animation: fadeUp 0.7s 0.0s ease both; }
+    .hero-name      { animation: fadeUp 0.7s 0.1s ease both; }
+    .hero-title     { animation: fadeUp 0.7s 0.2s ease both; }
+    .hero-desc      { animation: fadeUp 0.7s 0.3s ease both; }
+    .hero-info-grid { animation: fadeUp 0.7s 0.35s ease both; }
+    .hero-cta       { animation: fadeUp 0.7s 0.4s ease both; }
+    .hero-card      { animation: fadeUp 0.8s 0.3s ease both; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; gap: 2rem; }
+      .hero-right { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-stats { flex-direction: row; flex-wrap: wrap; gap: 1.5rem; }
+      .hero-info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Swarali Muley</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Portfolio — 2025</p>
+    <h1 class="hero-name">Swarali<br><em>Muley</em></h1>
+    <p class="hero-title">B.Tech · Electronics & Telecommunication · First Year</p>
+    <p class="hero-desc">Aspiring engineer with a passion for technology, AI, and creative arts — blending analytical thinking with artistic sensibility.</p>
+
+    <!-- 2×2 Quick-info grid -->
+    <div class="hero-info-grid">
+      <div class="hero-info-cell"><span class="hi-icon">🏫</span><span>MIT Academy of Engineering, Alandi Pune</span></div>
+      <div class="hero-info-cell"><span class="hi-icon">📡</span><span>ENTC Branch · First Year</span></div>
+      <div class="hero-info-cell"><span class="hi-icon">🐍</span><span>Python Essentials 1 & 2 Certified</span></div>
+      <div class="hero-info-cell"><span class="hi-icon">🤖</span><span>4× Anthropic AI Certified</span></div>
+    </div>
+
+    <a class="hero-cta" href="#contact">Get in Touch →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <h3>Swarali Muley</h3>
+      <p>B.Tech ENTC · First Year</p>
+      <div class="info-row">
+        <div class="info-item"><span class="info-dot"></span><span>Electronics & Telecommunication Engineering</span></div>
+        <div class="info-item"><span class="info-dot"></span><span>MIT Academy of Engineering, Alandi Pune</span></div>
+        <div class="info-item"><span class="info-dot"></span><span>Python · AI/ML Enthusiast</span></div>
+        <div class="info-item"><span class="info-dot"></span><span>swaralim296@gmail.com</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-label">Who I Am</p>
+      <div class="divider"></div>
+      <h2 class="section-title">A curious mind at the intersection of tech & art</h2>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Certificates Earned</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Years of Drawing Excellence</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4×</div>
+          <div class="stat-label">Anthropic AI Certified</div>
+        </div>
+      </div>
+
+      <!-- Education Table -->
+      <div class="table-wrap">
+        <div class="table-section-title">Education</div>
+        <table>
+          <thead>
+            <tr><th>Degree</th><th>Institution</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B.Tech — ENTC</td>
+              <td>MIT Academy of Engineering, Alandi Pune</td>
+              <td><span class="badge-cell bc-green">Ongoing</span></td>
+            </tr>
+            <tr>
+              <td>HSC (12th)</td>
+              <td>Vidya Niketan English Medium School</td>
+              <td><span class="badge-cell bc-gold">Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <p>I'm Swarali Muley, a first-year B.Tech student specializing in Electronics and Telecommunication Engineering (ENTC). I believe great engineers are more than problem-solvers — they're creative thinkers who bring a multidisciplinary perspective to every challenge.</p>
+      <p>My journey spans from learning Python and AI fundamentals to passing Government of Maharashtra Drawing Examinations and performing Vocal music. I thrive at the intersection of logic and creativity — whether writing Python code, exploring AI frameworks, sketching, or singing.</p>
+
+      <!-- Achievements Summary Table -->
+      <div class="table-wrap" style="margin-top:1.8rem;">
+        <div class="table-section-title">Achievements at a Glance</div>
+        <table>
+          <thead>
+            <tr><th>Category</th><th>Achievement</th><th>Year</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AI / Technology</td>
+              <td>4× Anthropic AI Fluency Certifications</td>
+              <td>2024–25</td>
+              <td><span class="badge-cell bc-green">Completed</span></td>
+            </tr>
+            <tr>
+              <td>Programming</td>
+              <td>Python Essentials 1 & 2 — Cisco / MIT-AOE</td>
+              <td>2026</td>
+              <td><span class="badge-cell bc-green">Completed</span></td>
+            </tr>
+            <tr>
+              <td>Fine Arts</td>
+              <td>Intermediate Grade Drawing — Govt. Maharashtra</td>
+              <td>2022</td>
+              <td><span class="badge-cell bc-gold">Grade B</span></td>
+            </tr>
+            <tr>
+              <td>Fine Arts</td>
+              <td>Elementary Grade Drawing — Govt. Maharashtra</td>
+              <td>2021</td>
+              <td><span class="badge-cell bc-gold">Grade B</span></td>
+            </tr>
+            <tr>
+              <td>Music</td>
+              <td>Praveshika Pratham Vocal — ABGMVM Mumbai</td>
+              <td>2020</td>
+              <td><span class="badge-cell bc-purple">Second Grade</span></td>
+            </tr>
+            <tr>
+              <td>Competition</td>
+              <td>NGSC Group Song — BVP Pimpri Chinchwad</td>
+              <td>2022</td>
+              <td><span class="badge-cell bc-green">III Prize</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <p class="section-label">What I Bring</p>
+  <div class="divider"></div>
+  <h2 class="section-title">Skills & Interests</h2>
+
+  <!-- 3-column auto skill cards grid -->
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python Programming</div>
+      <div class="skill-desc">Completed Python Essentials 1 & 2 via Cisco Networking Academy. Comfortable with fundamentals, data structures & logic.</div>
+      <div class="skill-tags"><span class="tag">Python</span><span class="tag">Cisco NetAcad</span><span class="tag">MIT-AOE</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">AI Fluency</div>
+      <div class="skill-desc">Anthropic-certified in AI Fluency for Students, Framework & Foundations, Claude 101, and AI for Nonprofits.</div>
+      <div class="skill-tags"><span class="tag">Anthropic</span><span class="tag">Prompt Engineering</span><span class="tag">AI Ethics</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Visual Arts & Drawing</div>
+      <div class="skill-desc">Passed Maharashtra Drawing Examinations at Elementary (2021) and Intermediate (2022) levels — Grade B both times.</div>
+      <div class="skill-tags"><span class="tag">Drawing</span><span class="tag">Maharashtra Govt</span><span class="tag">Fine Arts</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎵</div>
+      <div class="skill-name">Vocal Music</div>
+      <div class="skill-desc">Certified by Akhil Bharatiya Gandharva Mahavidyalay Mandal, Mumbai. Praveshika Pratham level — Second grade.</div>
+      <div class="skill-tags"><span class="tag">Classical Vocals</span><span class="tag">ABGMVM Mumbai</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📡</div>
+      <div class="skill-name">Electronics & Telecom</div>
+      <div class="skill-desc">Pursuing B.Tech in ENTC — exploring circuits, signals, communication systems and embedded technologies.</div>
+      <div class="skill-tags"><span class="tag">ENTC</span><span class="tag">Circuits</span><span class="tag">Signals</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏆</div>
+      <div class="skill-name">Performance & Competition</div>
+      <div class="skill-desc">III Prize winner in National Group Song Competition (NGSC 2022) organized by Bharat Vikas Parishad, Pimpri Chinchwad Branch.</div>
+      <div class="skill-tags"><span class="tag">NGSC 2022</span><span class="tag">Inter-School</span><span class="tag">Teamwork</span></div>
+    </div>
+  </div>
+
+  <!-- Skill Proficiency Table -->
+  <div class="table-wrap" style="background:var(--white); border-radius:2px; overflow:hidden;">
+    <div class="table-section-title" style="padding:1.2rem 1rem 0.5rem; background:var(--white);">Skill Proficiency Table</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Skill</th>
+          <th>Category</th>
+          <th>Level</th>
+          <th style="min-width:130px;">Proficiency</th>
+          <th>Certified By</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Python Programming</td>
+          <td>Technology</td>
+          <td>Beginner–Intermediate</td>
+          <td><div class="pbar-bg"><div class="pbar-fill" style="width:65%"></div></div></td>
+          <td>Cisco / MIT-AOE</td>
+        </tr>
+        <tr>
+          <td>AI Fluency</td>
+          <td>Technology</td>
+          <td>Intermediate</td>
+          <td><div class="pbar-bg"><div class="pbar-fill" style="width:75%"></div></div></td>
+          <td>Anthropic</td>
+        </tr>
+        <tr>
+          <td>Visual Arts & Drawing</td>
+          <td>Creative Arts</td>
+          <td>Intermediate</td>
+          <td><div class="pbar-bg"><div class="pbar-fill" style="width:70%"></div></div></td>
+          <td>Govt. Maharashtra</td>
+        </tr>
+        <tr>
+          <td>Vocal Music</td>
+          <td>Performing Arts</td>
+          <td>Foundational</td>
+          <td><div class="pbar-bg"><div class="pbar-fill" style="width:55%"></div></div></td>
+          <td>ABGMVM Mumbai</td>
+        </tr>
+        <tr>
+          <td>Electronics & Telecom</td>
+          <td>Engineering</td>
+          <td>Beginner (In Progress)</td>
+          <td><div class="pbar-bg"><div class="pbar-fill" style="width:40%"></div></div></td>
+          <td>MIT-AOE</td>
+        </tr>
+        <tr>
+          <td>Teamwork & Performance</td>
+          <td>Soft Skills</td>
+          <td>Intermediate</td>
+          <td><div class="pbar-bg"><div class="pbar-fill" style="width:80%"></div></div></td>
+          <td>BVP / School</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="certificates" id="certificates">
+  <p class="section-label">Achievements</p>
+  <div class="divider"></div>
+  <h2 class="section-title">Certificates & Credentials</h2>
+
+  <!-- All-certificates reference table -->
+  <div class="table-wrap">
+    <div class="table-section-title">All Certificates — Quick Reference</div>
+    <table style="min-width:650px;">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Certificate</th>
+          <th>Issuing Body</th>
+          <th>Year</th>
+          <th>Category</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>AI Fluency for Students</td>
+          <td>Anthropic · UCC · Ringling · HEA</td>
+          <td>2024–25</td>
+          <td><span class="badge-cell bc-green">AI</span></td>
+          <td>Completed</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>AI Fluency: Framework & Foundations</td>
+          <td>Anthropic · UCC · Ringling · HEA</td>
+          <td>2024–25</td>
+          <td><span class="badge-cell bc-green">AI</span></td>
+          <td>Completed</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Claude 101</td>
+          <td>Anthropic</td>
+          <td>2024–25</td>
+          <td><span class="badge-cell bc-green">AI</span></td>
+          <td>Completed</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>AI Fluency for Nonprofits</td>
+          <td>Anthropic × GivingTuesday</td>
+          <td>2024–25</td>
+          <td><span class="badge-cell bc-green">AI</span></td>
+          <td>Completed</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Python Essentials 1</td>
+          <td>Cisco NetAcad / MIT-AOE Pune</td>
+          <td>Mar 2026</td>
+          <td><span class="badge-cell bc-gold">Programming</span></td>
+          <td>Completed</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Python Essentials 2</td>
+          <td>Cisco NetAcad / MIT-AOE Pune</td>
+          <td>Mar 2026</td>
+          <td><span class="badge-cell bc-gold">Programming</span></td>
+          <td>Completed</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Intermediate Grade Drawing Examination</td>
+          <td>Govt. of Maharashtra</td>
+          <td>2022</td>
+          <td><span class="badge-cell bc-brown">Fine Arts</span></td>
+          <td>Grade B</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Elementary Grade Drawing Examination</td>
+          <td>Govt. of Maharashtra</td>
+          <td>2021</td>
+          <td><span class="badge-cell bc-brown">Fine Arts</span></td>
+          <td>Grade B</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Praveshika Pratham — Vocal Music</td>
+          <td>ABGMVM Mumbai</td>
+          <td>2020</td>
+          <td><span class="badge-cell bc-purple">Music</span></td>
+          <td>Second Grade · 40/75</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>NGSC — III Prize, Group Song Competition</td>
+          <td>Bharat Vikas Parishad, Pimpri Chinchwad</td>
+          <td>Sep 2022</td>
+          <td><span class="badge-cell bc-brown">Performance</span></td>
+          <td>III Prize</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Certificate Cards Grid -->
+  <div class="cert-grid">
+    <div class="cert-card">
+      <span class="cert-corner">🏅</span>
+      <span class="cert-badge badge-ai">AI & Technology</span>
+      <div class="cert-org">Anthropic · UCC · Ringling College · HEA</div>
+      <div class="cert-name">AI Fluency for Students</div>
+      <div class="cert-detail">Certificate of Completion — Comprehensive AI fluency program for student learners.</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-corner">🏅</span>
+      <span class="cert-badge badge-ai">AI & Technology</span>
+      <div class="cert-org">Anthropic · UCC · Ringling College · HEA</div>
+      <div class="cert-name">AI Fluency: Framework & Foundations</div>
+      <div class="cert-detail">Certificate of Completion — Core frameworks and theoretical foundations of AI.</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-corner">🏅</span>
+      <span class="cert-badge badge-ai">AI & Technology</span>
+      <div class="cert-org">Anthropic</div>
+      <div class="cert-name">Claude 101</div>
+      <div class="cert-detail">Certificate of Completion — Introductory course on Claude AI by Anthropic.</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-corner">🏅</span>
+      <span class="cert-badge badge-ai">AI & Technology</span>
+      <div class="cert-org">Anthropic × GivingTuesday</div>
+      <div class="cert-name">AI Fluency for Nonprofits</div>
+      <div class="cert-detail">Certificate of Completion — Applying AI skills in nonprofit and social impact contexts.</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-corner">🐍</span>
+      <span class="cert-badge badge-tech">Programming</span>
+      <div class="cert-org">Cisco Networking Academy · MIT-AOE Alandi Pune</div>
+      <div class="cert-name">Python Essentials 1</div>
+      <div class="cert-detail">Completed 30 Mar 2026 · Instructor: Anuradha Pawar · Cert ID: d81803d5-…</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-corner">🐍</span>
+      <span class="cert-badge badge-tech">Programming</span>
+      <div class="cert-org">Cisco Networking Academy · MIT-AOE Alandi Pune</div>
+      <div class="cert-name">Python Essentials 2</div>
+      <div class="cert-detail">Completed 31 Mar 2026 · Instructor: Anuradha Pawar · Cert ID: d1e918e9-…</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-corner">🎨</span>
+      <span class="cert-badge badge-art">Fine Arts</span>
+      <div class="cert-org">Government of Maharashtra Drawing Grade Examinations</div>
+      <div class="cert-name">Intermediate Grade Drawing Examination</div>
+      <div class="cert-detail">Year 2022 · Grade B · Issued 16th Jan 2023 · Sr. No. I474244</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-corner">🎨</span>
+      <span class="cert-badge badge-art">Fine Arts</span>
+      <div class="cert-org">Government of Maharashtra Drawing Grade Examinations</div>
+      <div class="cert-name">Elementary Grade Drawing Examination</div>
+      <div class="cert-detail">Year 2021 · Grade B · Issued 23rd May 2022 · Sr. No. E057838</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-corner">🎵</span>
+      <span class="cert-badge badge-music">Music</span>
+      <div class="cert-org">Akhil Bharatiya Gandharva Mahavidyalay Mandal, Mumbai</div>
+      <div class="cert-name">Praveshika Pratham — Vocal Music</div>
+      <div class="cert-detail">Session: November 2020 · Marks: 40/75 · Grade: Second · Centre: Nateshwar Nritya Kala Mandir, Pimpari</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-corner">🏆</span>
+      <span class="cert-badge badge-art">Performance</span>
+      <div class="cert-org">Bharat Vikas Parishad, Pimpri Chinchwad Branch</div>
+      <div class="cert-name">National Group Song Competition — III Prize</div>
+      <div class="cert-detail">18th September 2022 · NGSC Inter-School · Vidya Niketan English Medium School · Branch Level</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="section-label">Get In Touch</p>
+  <div class="divider" style="margin: 0.5rem auto 1rem; background: linear-gradient(90deg, var(--gold-light), transparent);"></div>
+  <h2 class="section-title">Let's Connect</h2>
+  <p class="contact-sub">Open to collaborations, internships, and interesting conversations.</p>
+
+  <!-- Contact Info Table -->
+  <div class="contact-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Channel</th><th>Details</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>📧 Email</td><td>swaralim296@gmail.com</td></tr>
+        <tr><td>🏫 Institution</td><td>MIT Academy of Engineering, Alandi, Pune</td></tr>
+        <tr><td>📚 Branch</td><td>Electronics & Telecommunication Engg (ENTC)</td></tr>
+        <tr><td>📅 Academic Year</td><td>First Year, B.Tech (2024–2028)</td></tr>
+        <tr><td>📍 Location</td><td>Pune, Maharashtra, India</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="contact-links">
+    <a class="contact-link primary" href="mailto:swaralim296@gmail.com">✉ swaralim296@gmail.com</a>
+    <a class="contact-link" href="https://github.com" target="_blank">⬡ GitHub Profile</a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Swarali Muley · B.Tech ENTC · MIT Academy of Engineering, Alandi Pune
+</footer>
+
+</body>
+</html>
